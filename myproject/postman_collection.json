@@ -1,0 +1,35 @@
+{
+  "info": { "name": "Online Learning Backend", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Register Learner", "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/register/learner", "body": { "mode": "raw", "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"securePassword123\"\n}" } } },
+    { "name": "Register Educator", "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/register/educator", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Dr. Sarah Kumar\",\n  \"email\": \"sarah@example.com\",\n  \"password\": \"securePassword123\"\n}" } } },
+    { "name": "Login", "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/login", "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"securePassword123\",\n  \"role\": \"learner\"\n}" } } },
+    { "name": "Courses", "request": { "method": "GET", "url": "{{baseUrl}}/api/courses" } },
+    { "name": "Course Details", "request": { "method": "GET", "url": "{{baseUrl}}/api/courses/:id" } },
+    { "name": "Enroll Course", "request": { "method": "POST", "url": "{{baseUrl}}/api/courses/:id/enroll", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Lesson Details", "request": { "method": "GET", "url": "{{baseUrl}}/api/lessons/:id", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Update Progress", "request": { "method": "POST", "url": "{{baseUrl}}/api/lessons/:id/progress", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"watchedDuration\": 100,\n  \"totalDuration\": 2700\n}"} } },
+    { "name": "Plans", "request": { "method": "GET", "url": "{{baseUrl}}/api/subscriptions/plans" } },
+    { "name": "Purchase Plan", "request": { "method": "POST", "url": "{{baseUrl}}/api/subscriptions/purchase", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"planId\": \"<PLAN_ID>\"\n}"} } },
+    { "name": "Live Schedule", "request": { "method": "GET", "url": "{{baseUrl}}/api/live-classes/schedule" } },
+    { "name": "Join Live", "request": { "method": "POST", "url": "{{baseUrl}}/api/live-classes/:id/join", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Ask Question", "request": { "method": "POST", "url": "{{baseUrl}}/api/live-classes/:id/questions", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"question\": \"...\"\n}"} } },
+    { "name": "Tests", "request": { "method": "GET", "url": "{{baseUrl}}/api/tests" } },
+    { "name": "Start Test", "request": { "method": "POST", "url": "{{baseUrl}}/api/tests/:id/start", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Submit Test", "request": { "method": "POST", "url": "{{baseUrl}}/api/tests/:sessionId/submit", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"answers\": []\n}"} } },
+    { "name": "Create Doubt", "request": { "method": "POST", "url": "{{baseUrl}}/api/doubts", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\n  \"question\": \"...\"\n}"} } },
+    { "name": "My Doubts", "request": { "method": "GET", "url": "{{baseUrl}}/api/doubts/my", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Materials", "request": { "method": "GET", "url": "{{baseUrl}}/api/materials/course/:courseId", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Download Material", "request": { "method": "POST", "url": "{{baseUrl}}/api/materials/:id/download", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/api/progress/dashboard", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Course Progress", "request": { "method": "GET", "url": "{{baseUrl}}/api/progress/course/:courseId", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}] } },
+    { "name": "Search", "request": { "method": "GET", "url": "{{baseUrl}}/api/search?q=phy" } }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ]
+}
+
+
